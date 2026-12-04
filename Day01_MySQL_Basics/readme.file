@@ -1,0 +1,217 @@
+# Day 01 – MySQL Basics and Database Creation
+
+## Overview
+
+This folder contains the SQL practical exercises completed as part of the MCA MySQL Practical course (2026–2027).
+
+The session focuses on understanding MySQL and MySQL Workbench, creating databases, working with different data types, creating tables, implementing database constraints and inserting records.
+
+Two databases, `college_db` and `library_db`, were created to practise database and table creation with different constraints.
+
+## Learning Objectives
+
+- Understand MySQL Server and MySQL Workbench.
+- Execute SQL statements using the SQL Editor.
+- Check MySQL version and available databases.
+- Create and select databases.
+- Create tables using appropriate data types.
+- Understand Primary Key and Foreign Key relationships.
+- Implement different database constraints.
+- Insert records into existing tables.
+- Inspect database and table structures.
+
+## Software Requirements
+
+| Software | Purpose |
+|---|---|
+| MySQL Community Server | Database management system |
+| MySQL Workbench | Graphical interface for executing SQL |
+| Git | Version control |
+| GitHub | Online repository for practical records |
+
+## Topics Covered
+
+1. Basic MySQL Commands
+
+| Command | Purpose |
+|---|---|
+| SELECT VERSION() | Displays the MySQL server version |
+| SHOW DATABASES | Displays available databases |
+| CREATE DATABASE | Creates a new database |
+| USE | Selects a database |
+| SELECT DATABASE() | Displays the currently selected database |
+| SHOW TABLES | Displays tables in the selected database |
+| DESCRIBE | Displays the structure of a table |
+| SHOW CREATE TABLE | Displays the SQL statement used to create a table |
+
+ 2. MySQL Data Types
+
+| Data Type | Description |
+|---|---|
+| INT | Stores integer values |
+| VARCHAR(n) | Stores variable-length character strings |
+| DECIMAL(10,2) | Stores exact decimal values |
+| DATE | Stores date values |
+
+ 3. Database Constraints
+
+| Constraint / Attribute | Purpose |
+|---|---|
+| PRIMARY KEY | Uniquely identifies each record |
+| AUTO_INCREMENT | Generates IDs automatically |
+| NOT NULL | Prevents NULL values |
+| UNIQUE | Prevents duplicate values |
+| DEFAULT | Assigns a default value |
+| CHECK | Validates specified conditions |
+| FOREIGN KEY | Establishes relationships between tables |
+
+4. Databases Created
+
+**College Database – college_db**
+
+Created to maintain college department, student and course information.
+
+**Library Database – library_db**
+
+Created to maintain library book and member information.
+
+ 5. Tables Created
+
+#### College Database (college_db)
+
+| Table Name | Description |
+|---|---|
+| department | Stores department information, including department name and building. |
+| student | Stores student details, email, age, admission date, status and department reference. |
+| course | Stores course details, course code, duration, fee and status. |
+
+#### Library Database (library_db)
+
+| Table Name | Description |
+|---|---|
+| book | Stores book details such as title, ISBN, price and publication year. |
+| member | Stores library member details such as name, email, membership type and age. |
+
+ 6. Constraints Implemented
+
+**Department Table**
+- Primary Key
+- Auto Increment
+- NOT NULL
+- UNIQUE
+- DEFAULT
+
+**Student Table**
+- Primary Key
+- Auto Increment
+- NOT NULL
+- UNIQUE
+- CHECK (age >= 18)
+- Foreign Key referencing department(department_id)
+- DEFAULT
+
+**Course Table**
+- Primary Key
+- Auto Increment
+- NOT NULL
+- UNIQUE
+- CHECK (course_duration > 0)
+- CHECK (course_fee >= 0)
+- DEFAULT
+
+**Book Table**
+- Primary Key
+- Auto Increment
+- NOT NULL
+- UNIQUE
+- CHECK (price > 0)
+- CHECK (publication_year >= 1900)
+
+**Member Table**
+- Primary Key
+- Auto Increment
+- NOT NULL
+- UNIQUE
+- CHECK (age >= 18)
+- DEFAULT
+
+ 7. SQL Files Description
+
+| File Name | Description |
+|---|---|
+| database_creation.sql | Checks the MySQL version, displays available databases, creates college_db and selects the database. |
+| department_table.sql | Creates the department table with Primary Key, Auto Increment, NOT NULL, UNIQUE and DEFAULT constraints. |
+| student_table.sql | Creates the student table with appropriate data types, constraints and a Foreign Key relationship with the department table. |
+| course_table.sql | Creates the course table with course details and CHECK constraints for duration and fee. |
+| insert.sql | Inserts department records into the department table and retrieves the inserted records. |
+| library_database.sql | Creates library_db along with book and member tables using different database constraints. |
+
+ 8. Record Insertion
+
+Department records were inserted into the college database using the INSERT statement.
+
+Two department records were added:
+
+- Computer Applications – Block A
+- Commerce – Block B
+
+The SELECT statement was used to retrieve and verify the inserted records.
+
+ 9. Practical Verification
+
+The following commands were used to verify database creation, table creation and table structures.
+
+```sql
+SELECT VERSION();
+
+SHOW DATABASES;
+
+USE college_db;
+
+SELECT DATABASE();
+
+SHOW TABLES;
+
+DESCRIBE department;
+
+DESCRIBE student;
+
+DESCRIBE course;
+
+SHOW CREATE TABLE department;
+```
+
+For the library database:
+
+```sql
+USE library_db;
+
+SHOW TABLES;
+
+DESCRIBE book;
+
+DESCRIBE member;
+```
+
+ 10. Learning Outcomes
+
+Gained practical experience in:
+
+- Connecting to MySQL Server using MySQL Workbench.
+- Creating and managing databases.
+- Working with MySQL data types.
+- Creating tables with appropriate structures.
+- Implementing Primary Key and Foreign Key relationships.
+- Applying NOT NULL, UNIQUE and DEFAULT constraints.
+- Using CHECK constraints to validate data.
+- Inserting records into database tables.
+- Inspecting table structures using DESCRIBE.
+- Understanding relationships between database tables.
+
+
+
+Course: Master of Computer Applications (MCA)
+
+Academic Year: 2026–2027
+
+Session: Day 01 – MySQL Basics and Database Creation
